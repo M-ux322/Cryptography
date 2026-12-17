@@ -1,20 +1,35 @@
 package main
 
 import (
+	"Cryptography/algorithms"
+	"encoding/hex"
 	"fmt"
+	"os"
 )
 
-//TIP <p>To run your code, right-click the code and select <b>Run</b>.</p> <p>Alternatively, click
-// the <icon src="AllIcons.Actions.Execute"/> icon in the gutter and select the <b>Run</b> menu item from here.</p>
-func main() {
-	//TIP <p>Press <shortcut actionId="ShowIntentionActions"/> when your caret is at the underlined text
-	// to see how the IDE suggests fixing the warning.</p><p>Alternatively, if available, click the lightbulb to view possible fixes.</p>
-	s := "gopher"
-	fmt.Println("Hello and welcome, %s!", s)
+func demo() error {
+	plain := []byte("Основы криптографии")
+	key, err := hex.DecodeString("000102030405060708090a0b0c0d0e0f")
+	if err != nil {
+		return err
+	}
+	for _, algorithm := range []algorithms.Algorithm{algorithms.LOKI97Algorithm, algorithms.MAGENTAAlgorithm} {
+		encrypted, err := algorithms.SealFileData(plain, key, algorithm, algorithms.CBC, algorithms.PKCS7)
+		if err != nil {
+			return err
+		}
+		restored, err := algorithms.OpenFileData(encrypted, key)
+		if err != nil {
+			return err
+		}
+		fmt.Printf("%s (CBC, PKCS7): %d байт; восстановлено %q\n", algorithm, len(encrypted), restored)
+	}
+	return nil
+}
 
-	for i := 1; i <= 5; i++ {
-		//TIP <p>To start your debugging session, right-click your code in the editor and select the Debug option.</p> <p>We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-		// for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.</p>
-		fmt.Println("i =", 100/i)
+func main() {
+	if err := demo(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
 	}
 }
