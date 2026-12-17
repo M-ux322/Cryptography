@@ -13,7 +13,7 @@ import (
 
 func run() error {
 	address := flag.String("addr", "127.0.0.1:8080", "адрес сервера")
-	directory := flag.String("data", "data/server", "каталог данных")
+	directory := flag.String("data", ".local/server", "каталог данных")
 	cert := flag.String("tls-cert", "", "сертификат TLS в PEM")
 	key := flag.String("tls-key", "", "закрытый ключ TLS в PEM")
 	flag.Parse()
