@@ -59,5 +59,3 @@ Pop-Location
 ```
 
 Команды с `./...` из корня включают исходную лабораторную №2. Её сборка останавливается на незакрытом вызове `big.NewInt(65537` в `labs/lab2/laba3.go:92`.
-
-Эталон LOKI97 приведён в Appendix A оригинальной спецификации. Векторы MAGENTA из набора AES Round 1 сверены по [опубликованной подборке](https://hawkynt.github.io/Cipher/docs/algorithms/block-ciphers/magenta.html).
