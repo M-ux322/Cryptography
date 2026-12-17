@@ -1,0 +1,7 @@
+*.pdf
+.idea/
+*.exe
+*.enc
+data/
+testdata/generated/
+labs/lab3/lab3_demo/
